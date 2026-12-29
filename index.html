@@ -1,1 +1,105 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAUS by DA Nestwork</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff}
+header{padding:35px 20px;text-align:center}
+.parent{font-size:11px;letter-spacing:5px;color:#d4af37}
+h1{font-size:52px;letter-spacing:8px;font-family:Georgia,serif;margin:10px 0}
+.tag{opacity:.75;font-size:14px}
+.wrap{max-width:560px;margin:auto;padding:20px}
+.search{width:100%;padding:16px;border-radius:30px;border:1px solid #333;background:#151515;color:#fff;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 0}
+.cats button{white-space:nowrap;padding:10px 16px;border-radius:30px;border:1px solid #d4af37;background:transparent;color:#fff}
+.card{background:#151515;border-radius:22px;overflow:hidden;margin-bottom:24px}
+.card img{width:100%;height:260px;object-fit:cover}
+.body{padding:20px}
+.badge{color:#d4af37;font-size:11px;letter-spacing:2px}
+.card h2{font-family:Georgia,serif;font-size:26px;margin:8px 0}
+.meta{opacity:.7;font-size:14px;line-height:1.6}
+.price{margin:12px 0;font-weight:bold}
+.btn{display:block;text-align:center;background:#d4af37;color:#000;padding:16px;border-radius:14px;text-decoration:none;font-weight:bold}
+.join{display:block;text-align:center;border:1px solid #d4af37;color:#d4af37;padding:16px;border-radius:14px;text-decoration:none;margin:10px 0 30px}
+footer{text-align:center;opacity:.5;padding:25px;font-size:12px;letter-spacing:3px}
+</style>
+</head>
+<body>
+<header>
+<div class="parent">DA NESTWORK</div>
+<h1>HAUS</h1>
+<p class="tag">Home problems, solved properly.</p>
+</header>
+
+<div class="wrap">
+<input class="search" id="area" placeholder="Your area e.g. Borrowdale, Glenview">
+
+<div class="cats">
+<button onclick="filterCat('all')">All</button>
+<button onclick="filterCat('Electrical')">Electrical & Solar</button>
+<button onclick="filterCat('Plumbing')">Plumbing & Geyser</button>
+<button onclick="filterCat('Building')">Building & Tiling</button>
+<button onclick="filterCat('Painting')">Painting</button>
+<button onclick="filterCat('Carpentry')">Carpentry & Kitchen</button>
+<button onclick="filterCat('Roofing')">Roofing</button>
+<button onclick="filterCat('Cleaning')">Cleaning</button>
+<button onclick="filterCat('Garden')">Garden & Pool</button>
+<button onclick="filterCat('Security')">Security & CCTV</button>
+</div>
+
+<div class="card" data-cat="Carpentry">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900">
+<div class="body">
+<div class="badge">✓ VETTED COMPANY • CARPENTRY</div>
+<h2>Your Company Here</h2>
+<p class="meta">Harare • Kitchens, Wardrobes, TV Units<br>★ New on HAUS • Work gallery coming</p>
+<p class="price">Quotes via HAUS</p>
+<a class="btn" href="#" onclick="requestJob('Carpentry Company');return false">Request via HAUS</a>
+</div>
+</div>
+
+<div class="card" data-cat="Plumbing">
+<img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=900">
+<div class="body">
+<div class="badge">✓ VETTED COMPANY • PLUMBING</div>
+<h2>Your Company Here</h2>
+<p class="meta">Harare • Leaks, Geysers, Bathrooms<br>★ New on HAUS • Work gallery coming</p>
+<p class="price">Quotes via HAUS</p>
+<a class="btn" href="#" onclick="requestJob('Plumbing Company');return false">Request via HAUS</a>
+</div>
+</div>
+
+<div class="card" data-cat="Electrical">
+<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900">
+<div class="body">
+<div class="badge">✓ VETTED COMPANY • ELECTRICAL</div>
+<h2>Your Company Here</h2>
+<p class="meta">Harare • Wiring, Solar, Faults<br>★ New on HAUS • Work gallery coming</p>
+<p class="price">Quotes via HAUS</p>
+<a class="btn" href="#" onclick="requestJob('Electrical Company');return false">Request via HAUS</a>
+</div>
+</div>
+
+<a class="join" href="https://wa.me/263780900960?text=Hi%20HAUS,%20my%20company%20wants%20to%20join.%20Company%20name:%20%20Service:%20%20Area:%20" target="_blank">Join HAUS as a Company</a>
+</div>
+
+<footer>HAUS BY DA NESTWORK</footer>
+
+<script>
+function requestJob(service){
+let area=document.getElementById('area').value||'Harare';
+let msg=`Hi HAUS, I need a ${service} in ${area}. My problem is: `;
+window.open('https://wa.me/263780900960?text='+encodeURIComponent(msg),'_blank');
+}
+function filterCat(cat){
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=(cat=='all'||c.dataset.cat==cat)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
